@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../config/auth.php';
+
+$_SESSION = [];
+session_destroy();
+header('Location: /usfah-soutenance/auth/login.php');
+exit;
