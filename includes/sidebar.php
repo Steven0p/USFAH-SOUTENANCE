@@ -1,3 +1,4 @@
+<?php $currentUser = currentUser(); ?>
 <aside class="sidebar">
 	<p class="sidebar-label">Pilotage</p>
 	<nav>
@@ -12,5 +13,8 @@
 		<a href="<?= $basePath ?>/rooms/index.php">Salles</a>
 		<a href="<?= $basePath ?>/results/index.php">Résultats</a>
 		<a href="<?= $basePath ?>/corrections/index.php">Corrections</a>
+		<?php if ($currentUser && $currentUser['role'] === 'admin'): ?>
+			<a href="<?= $basePath ?>/users/index.php">Utilisateurs</a>
+		<?php endif; ?>
 	</nav>
 </aside>
